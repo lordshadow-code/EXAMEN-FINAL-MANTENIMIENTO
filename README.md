@@ -181,7 +181,7 @@ cafeteria-ufpso/
 ## 🔗 Enlaces
 
 - 🎨 **Diseño en Figma:** [Ver prototipo](https://www.figma.com/design/HFX8KQXDlPTrnwSqyzKge0/YEILYTH-TATIANA-GUERRERO-TRIGOS-s-team-library?node-id=3331-2&t=D3Osqa56fY6dIOpZ-1)
-- 🌐 **Sitio publicado:** _pega aquí el enlace cuando publiques el sitio (por ejemplo, `https://tu-usuario.github.io/cafeteria-ufpso/`)_
+- 🌐 **Sitio publicado:** https://lordshadow-code.github.io/EXAMEN-FINAL-MANTENIMIENTO/
 
 ---
 
