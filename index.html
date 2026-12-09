@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Cafetería UFPSO - experiencia digital de pedidos y menú.">
   <title>Cafetería UFPSO | Experiencia digital</title>
-  <link rel="stylesheet" href="styles.css?v=20261209-2">
+  <link rel="stylesheet" href="css/styles.css?v=20261209-3">
 </head>
 <body>
   <main class="board" aria-label="Prototipo de la aplicación Cafetería UFPSO">
     <section class="phone home active-screen" id="inicio">
-      <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a class="active" href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
+      <header class="topbar"><div><img class="brand-mark" src="assets/img/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a class="active" href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">BUENOS DÍAS</p>
         <h1>Tu pausa,<br>tu momento.</h1>
         <div class="meta"><span class="pill red">● Menú del día</span><span>Vie. Recarga. Sigue.</span></div>
         <article class="feature coffee" data-product-id="coffee-combo">
-          <img src="assets/photo_coffee.jpg" alt="Café helado con pan recién horneado" fetchpriority="high" decoding="async">
+          <img src="assets/img/photo_coffee.jpg" alt="Café helado con pan recién horneado" fetchpriority="high" decoding="async">
           <div class="feature-copy"><span class="tag">EL BREAK QUE TE MERECES</span><h2>Un respiro bien frío.</h2><p>Café helado · Acompañado</p><strong>$6.500</strong><button class="small-btn add" type="button" data-add-product="coffee-combo">Lo quiero ›</button></div>
         </article>
         <div class="section-head"><h3>Los del parche</h3><a href="#menu">Ver todos ›</a></div>
         <div class="two-dishes">
-          <article><img src="assets/photo_sandwich.jpg" alt="Sándwich de pollo recién preparado" loading="lazy" decoding="async"><small>DESTACADO · DE HOY</small><b>Sandwich de pollo</b><strong>$7.000</strong><button class="small-btn add" type="button" data-add-product="sandwich" aria-label="Añadir sándwich de pollo">Añadir</button></article>
-          <article><img src="assets/photo_coffee.jpg" alt="Café helado" loading="lazy" decoding="async"><small>PARA EL ANTOJO</small><b>Café helado</b><strong>$4.500</strong><button class="small-btn add" type="button" data-add-product="coffee" aria-label="Añadir café helado">Añadir</button></article>
+          <article><img src="assets/img/photo_sandwich.jpg" alt="Sándwich de pollo recién preparado" loading="lazy" decoding="async"><small>DESTACADO · DE HOY</small><b>Sandwich de pollo</b><strong>$7.000</strong><button class="small-btn add" type="button" data-add-product="sandwich" aria-label="Añadir sándwich de pollo">Añadir</button></article>
+          <article><img src="assets/img/photo_coffee.jpg" alt="Café helado" loading="lazy" decoding="async"><small>PARA EL ANTOJO</small><b>Café helado</b><strong>$4.500</strong><button class="small-btn add" type="button" data-add-product="coffee" aria-label="Añadir café helado">Añadir</button></article>
         </div>
         <aside class="dark-promo"><small>HECHO CON BUENOS INGREDIENTES</small><h3>¿Y si el próximo favorito lo eliges tú?</h3><p>Vota por los nuevos sabores.</p></aside>
         <p class="fine">Cafetería UFPSO · Tu cafetería, más cerca.<br>Ocaña, Norte de Santander</p>
@@ -31,17 +31,17 @@
     </section>
 
     <section class="phone menu" id="menu" hidden>
-      <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a class="active" href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
+      <header class="topbar"><div><img class="brand-mark" src="assets/img/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a class="active" href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">ENCUENTRA TU FAVORITO</p><h1>¿Qué se te antoja?</h1><p class="sub">Lo que ves disponible, es lo tenemos.</p>
         <div class="search">⌕ &nbsp; Busca un producto o ingrediente</div>
         <div class="chips" aria-label="Filtrar productos"><button class="chosen" type="button" aria-pressed="true">Todo</button><button type="button" aria-pressed="false">Comidas</button><button type="button" aria-pressed="false">Bebidas</button><button type="button" aria-pressed="false">Desayunos</button><button type="button" aria-pressed="false">Calientes</button><button type="button" aria-pressed="false">Frías</button></div>
         <div class="list-head">● Antojables hoy <span>4 productos</span></div>
         <div class="product-list">
-          <article class="product" data-product-id="coffee" data-categories="bebidas frías"><img src="assets/photo_coffee.jpg" alt="Café helado" loading="lazy" decoding="async"><div><small>FRÍO · REFRESCANTE</small><b>Café helado</b><strong>$4.500</strong></div><button class="add" type="button" data-add-product="coffee" aria-label="Añadir café helado">+</button></article>
-          <article class="product" data-product-id="sandwich" data-categories="comidas"><img src="assets/photo_sandwich.jpg" alt="Sándwich de pollo" loading="lazy" decoding="async"><div><small>FAVORITO · SALADO</small><b>Sándwich de pollo</b><strong>$7.000</strong></div><button class="add" type="button" data-add-product="sandwich" aria-label="Añadir sándwich de pollo">+</button></article>
-          <article class="product" data-product-id="breakfast" data-categories="comidas desayunos calientes"><img src="assets/photo_breakfast.jpg" alt="Desayuno colombiano con huevos, arepa y café" loading="lazy" decoding="async"><div><small>ENERGÍA · DESAYUNO</small><b>Desayuno de la casa</b><strong>$8.000</strong></div><button class="add" type="button" data-add-product="breakfast" aria-label="Añadir desayuno de la casa">+</button></article>
-          <article class="product" data-product-id="soda" data-categories="bebidas frías"><img src="assets/photo_soda.jpg" alt="Soda fría de maracuyá" loading="lazy" decoding="async"><div><small>REFRESCANTE · FRUTAL</small><b>Soda de maracuyá</b><strong>$5.000</strong></div><button class="add" type="button" data-add-product="soda" aria-label="Añadir soda de maracuyá">+</button></article>
+          <article class="product" data-product-id="coffee" data-categories="bebidas frías"><img src="assets/img/photo_coffee.jpg" alt="Café helado" loading="lazy" decoding="async"><div><small>FRÍO · REFRESCANTE</small><b>Café helado</b><strong>$4.500</strong></div><button class="add" type="button" data-add-product="coffee" aria-label="Añadir café helado">+</button></article>
+          <article class="product" data-product-id="sandwich" data-categories="comidas"><img src="assets/img/photo_sandwich.jpg" alt="Sándwich de pollo" loading="lazy" decoding="async"><div><small>FAVORITO · SALADO</small><b>Sándwich de pollo</b><strong>$7.000</strong></div><button class="add" type="button" data-add-product="sandwich" aria-label="Añadir sándwich de pollo">+</button></article>
+          <article class="product" data-product-id="breakfast" data-categories="comidas desayunos calientes"><img src="assets/img/photo_breakfast.jpg" alt="Desayuno colombiano con huevos, arepa y café" loading="lazy" decoding="async"><div><small>ENERGÍA · DESAYUNO</small><b>Desayuno de la casa</b><strong>$8.000</strong></div><button class="add" type="button" data-add-product="breakfast" aria-label="Añadir desayuno de la casa">+</button></article>
+          <article class="product" data-product-id="soda" data-categories="bebidas frías"><img src="assets/img/photo_soda.jpg" alt="Soda fría de maracuyá" loading="lazy" decoding="async"><div><small>REFRESCANTE · FRUTAL</small><b>Soda de maracuyá</b><strong>$5.000</strong></div><button class="add" type="button" data-add-product="soda" aria-label="Añadir soda de maracuyá">+</button></article>
         </div>
         <p class="empty-results" hidden>No encontramos productos con esos filtros.</p>
         <div class="notice">Sin sorpresas al recoger<br><small>Elige tu pedido y te avisaremos cuando esté listo.</small></div>
@@ -51,10 +51,10 @@
     </section>
 
     <section class="phone breakfast" id="desayunos" hidden>
-      <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a class="active" href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
+      <header class="topbar"><div><img class="brand-mark" src="assets/img/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a class="active" href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">EMPIEZA CON ENERGÍA</p><h1>Empieza con<br>buena energía.</h1><p class="sub">Desayunos ricos. Llega a tiempo.</p>
-        <article class="breakfast-hero"><img src="assets/photo_breakfast.jpg" alt="Desayuno colombiano con arepa, huevos y café" loading="lazy" decoding="async"><span class="tag">✦ Querido el desayuno</span></article>
+        <article class="breakfast-hero"><img src="assets/img/photo_breakfast.jpg" alt="Desayuno colombiano con arepa, huevos y café" loading="lazy" decoding="async"><span class="tag">✦ Querido el desayuno</span></article>
         <h2>Desayuno de la casa</h2><p class="sub">Huevos revueltos, arepa y café caliente.</p><strong class="price">$8.000</strong>
         <div class="notice">¿Cansado siempre y sin ideas?<br><small>Elige tu energía favorita para empezar el día.</small></div>
         <h3>Prepáralo para recoger</h3>        <p class="step">1. Elige el día</p><div class="choice" data-pickup="day"><button class="selected" type="button" aria-pressed="true">Hoy</button><button type="button" aria-pressed="false">Mañana</button></div>
@@ -67,7 +67,7 @@
     </section>
 
     <section class="phone checkout" id="checkout" hidden>
-      <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a class="active" href="#checkout">Mi pedido</a></nav></header>
+      <header class="topbar"><div><img class="brand-mark" src="assets/img/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a class="active" href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">TU PEDIDO ESTÁ CASI LISTO</p><h1>Tu próximo break</h1><p class="sub order-summary">0 productos · Todo listo para recoger</p>
         <div class="order-items" aria-live="polite"></div><p class="empty-cart">Aún no tienes productos. Explora el menú y agrega tus favoritos.</p>
@@ -82,10 +82,10 @@
     </section>
 
     <section class="phone community" id="comunidad" hidden>
-      <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a class="active" href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
+      <header class="topbar"><div><img class="brand-mark" src="assets/img/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a class="active" href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">TU OPINIÓN TAMBIÉN CUENTA</p><h1>Nuevos sabores.<br>Tu voz cuenta.</h1>
-        <article class="flavor"><div><small>EDICIÓN LIMITADA</small><h2>Soda de<br>maracuyá</h2><p>Un giro tropical para tu break.</p><a href="#menu">Ver en el menú ›</a></div><img src="assets/photo_soda.jpg" alt="Soda de maracuyá con hielo y pulpa de fruta" loading="lazy" decoding="async"></article>
+        <article class="flavor"><div><small>EDICIÓN LIMITADA</small><h2>Soda de<br>maracuyá</h2><p>Un giro tropical para tu break.</p><a href="#menu">Ver en el menú ›</a></div><img src="assets/img/photo_soda.jpg" alt="Soda de maracuyá con hielo y pulpa de fruta" loading="lazy" decoding="async"></article>
         <h3>El próximo lo eliges tú</h3><p class="sub">¿Qué te gustaría probar en la cafetería?</p>
         <button class="vote" type="button" data-votes="46" aria-pressed="false"><span>♥ Bowl de frutas</span><b>46%</b><i style="width:46%"></i></button>
         <button class="vote" type="button" data-votes="34" aria-pressed="false"><span>Wrap vegetariano</span><b>34%</b><i style="width:34%"></i></button>
@@ -93,7 +93,7 @@
         <h3 class="question">¿Tienes otro antojo en mente?</h3><div class="search">Cuéntanos qué te gustaría probar...</div>
         <button class="wide confirm" type="button" data-send-idea>Enviar mi idea ›</button>
         <h3 class="section-title">Detrás de cada pausa</h3><p class="sub">Las manos que lo preparan con cariño.</p>
-        <img class="team" src="assets/photo_team.jpg" alt="Equipo ficticio de una cafetería universitaria" loading="lazy" decoding="async">
+        <img class="team" src="assets/img/photo_team.jpg" alt="Equipo ficticio de una cafetería universitaria" loading="lazy" decoding="async">
         <h2>Mucho más que servir un café.</h2><p class="sub">Madrugamos, preparamos con cariño, cuidamos cada detalle. Este espacio celebra a quienes hacen nuestra pausa entre clases.</p>
         <button class="wide confirm" type="button" data-team-message>Conoce nuestro equipo</button>
         <p class="fine">Espacio de estudiantes, ideas y nuevas experiencias para toda la comunidad.</p>
@@ -102,6 +102,6 @@
     </section>
   </main>
   <div class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=20261209-2" defer></script>
+  <script src="js/script.js?v=20261209-3" defer></script>
 </body>
 </html>

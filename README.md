@@ -161,7 +161,7 @@ Secciones de la página (navegación principal: **Inicio, Menú, Desayunos, Comu
 2. Activa el **modo dispositivo** (`Ctrl + Shift + M`).
 3. Selecciona **iPhone 13 / 14** (390 × 844 px).
 
-### Estructura del proyecto              *************revissar***************
+### Estructura del proyecto
 
 ```
 cafeteria-ufpso/
@@ -170,7 +170,22 @@ cafeteria-ufpso/
 │   └── styles.css
 ├── js/
 │   └── script.js
-├── img/
+├── assets/
+│   ├── fonts/
+│   │   └── .gitkeep
+│   └── img/
+│       ├── escudo-ufpso.png
+│       ├── photo_breakfast.jpg
+│       ├── photo_coffee.jpg
+│       ├── photo_sandwich.jpg
+│       ├── photo_soda.jpg
+│       └── photo_team.jpg
+├── .github/
+│   └── workflows/
+│       └── pages.yml
+├── .vscode/
+│   └── launch.json
+├── .gitignore
 └── README.md
 ```
 
