@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Cafetería UFPSO - experiencia digital de pedidos y menú.">
   <title>Cafetería UFPSO | Experiencia digital</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261209-2">
 </head>
 <body>
   <main class="board" aria-label="Prototipo de la aplicación Cafetería UFPSO">
-    <section class="phone home" id="inicio">
+    <section class="phone home active-screen" id="inicio">
       <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a class="active" href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">BUENOS DÍAS</p>
@@ -30,7 +30,7 @@
       <nav class="bottom-nav" aria-label="Navegación principal"><a class="active" href="#inicio">⌂<small>Inicio</small></a><a href="#menu">▦<small>Menú</small></a><a href="#desayunos">☼<small>Desayunos</small></a><a href="#comunidad">♡<small>Comunidad</small></a><a href="#checkout">▣<small>Mi pedido</small></a></nav>
     </section>
 
-    <section class="phone menu" id="menu">
+    <section class="phone menu" id="menu" hidden>
       <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a class="active" href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">ENCUENTRA TU FAVORITO</p><h1>¿Qué se te antoja?</h1><p class="sub">Lo que ves disponible, es lo tenemos.</p>
@@ -50,7 +50,7 @@
       <nav class="bottom-nav" aria-label="Navegación principal"><a href="#inicio">⌂<small>Inicio</small></a><a class="active" href="#menu">▦<small>Menú</small></a><a href="#desayunos">☼<small>Desayunos</small></a><a href="#comunidad">♡<small>Comunidad</small></a><a href="#checkout">▣<small>Mi pedido</small></a></nav>
     </section>
 
-    <section class="phone breakfast" id="desayunos">
+    <section class="phone breakfast" id="desayunos" hidden>
       <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a class="active" href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">EMPIEZA CON ENERGÍA</p><h1>Empieza con<br>buena energía.</h1><p class="sub">Desayunos ricos. Llega a tiempo.</p>
@@ -66,7 +66,7 @@
       <nav class="bottom-nav" aria-label="Navegación principal"><a href="#inicio">⌂<small>Inicio</small></a><a href="#menu">▦<small>Menú</small></a><a class="active" href="#desayunos">☼<small>Desayunos</small></a><a href="#comunidad">♡<small>Comunidad</small></a><a href="#checkout">▣<small>Mi pedido</small></a></nav>
     </section>
 
-    <section class="phone checkout" id="checkout">
+    <section class="phone checkout" id="checkout" hidden>
       <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a href="#comunidad">Comunidad</a><a class="active" href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">TU PEDIDO ESTÁ CASI LISTO</p><h1>Tu próximo break</h1><p class="sub order-summary">0 productos · Todo listo para recoger</p>
@@ -81,7 +81,7 @@
       <nav class="bottom-nav" aria-label="Navegación principal"><a href="#inicio">⌂<small>Inicio</small></a><a href="#menu">▦<small>Menú</small></a><a href="#desayunos">☼<small>Desayunos</small></a><a href="#comunidad">♡<small>Comunidad</small></a><a class="active" href="#checkout">▣<small>Mi pedido</small></a></nav>
     </section>
 
-    <section class="phone community" id="comunidad">
+    <section class="phone community" id="comunidad" hidden>
       <header class="topbar"><div><img class="brand-mark" src="assets/escudo-ufpso.png" alt=""><span><b>Cafeteria UFPSO.</b><small>Campus UFPSO · Ocaña</small></span></div><nav class="desktop-nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#desayunos">Desayunos</a><a class="active" href="#comunidad">Comunidad</a><a href="#checkout">Mi pedido</a></nav></header>
       <div class="screen-content">
         <p class="eyebrow">TU OPINIÓN TAMBIÉN CUENTA</p><h1>Nuevos sabores.<br>Tu voz cuenta.</h1>
@@ -102,6 +102,6 @@
     </section>
   </main>
   <div class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261209-2" defer></script>
 </body>
 </html>

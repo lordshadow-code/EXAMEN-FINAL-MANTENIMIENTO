@@ -21,7 +21,11 @@
     if (updateLocation && location.hash !== `#${screen.id}`) {
       history.pushState({screen:screen.id}, '', `#${screen.id}`);
     }
-    screens.forEach(item => item.classList.toggle('active-screen', item === screen));
+    screens.forEach(item => {
+      const active = item === screen;
+      item.hidden = !active;
+      item.classList.toggle('active-screen', active);
+    });
     $$('.bottom-nav a, .desktop-nav a').forEach(link => {
       const active = link.getAttribute('href') === `#${screen.id}`;
       link.classList.toggle('active', active);
