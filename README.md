@@ -189,6 +189,8 @@ cafeteria-ufpso/
 └── README.md
 ```
 
+Las imágenes del sitio están en `assets/img/`. `assets/fonts/` queda reservado para fuentes locales; actualmente no se usan archivos de fuentes adicionales.
+
 ---
 
 ## 🔗 Enlaces
