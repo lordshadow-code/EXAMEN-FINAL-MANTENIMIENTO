@@ -1,151 +1,299 @@
-
 (() => {
-  const $ = (s, root=document) => root.querySelector(s);
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
   const toast = $('.toast');
-  let toastTimer;
   const cart = new Map();
+  let toastTimer;
+
   const money = value => '$' + value.toLocaleString('es-CO');
+  const normalize = value => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const notify = message => {
     toast.textContent = message;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   };
 
-  // Navegación: cada sección funciona como una pantalla de la app.
   const screens = $$('.phone');
-  function showScreen(id) {
-    const target = document.getElementById(id) || $('#inicio');
-    screens.forEach(screen => screen.classList.toggle('active-screen', screen === target));
-    $$('.bottom-nav a').forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${target.id}`));
+  function showScreen(id, updateLocation=false) {
+    const target = document.getElementById(id);
+    const screen = target?.classList.contains('phone') ? target : $('#inicio');
+    if (updateLocation && location.hash !== `#${screen.id}`) {
+      history.pushState({screen:screen.id}, '', `#${screen.id}`);
+    }
+    screens.forEach(item => item.classList.toggle('active-screen', item === screen));
+    $$('.bottom-nav a, .desktop-nav a').forEach(link => {
+      const active = link.getAttribute('href') === `#${screen.id}`;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
     window.scrollTo({top:0, behavior:'smooth'});
   }
-  $$('.bottom-nav a, .section-head a, .flavor a').forEach(link => {
+
+  $$('.bottom-nav a, .desktop-nav a, .section-head a, .flavor a, .pickup a').forEach(link => {
     link.addEventListener('click', event => {
       const id = link.getAttribute('href')?.slice(1);
-      if (id && document.getElementById(id)) { event.preventDefault(); showScreen(id); }
+      if (id && document.getElementById(id)) {
+        event.preventDefault();
+        showScreen(id, true);
+      }
     });
   });
-  showScreen(location.hash.slice(1) || 'inicio');
   window.addEventListener('hashchange', () => showScreen(location.hash.slice(1)));
+  showScreen(location.hash.slice(1));
 
-  // Convierte los buscadores de muestra en campos reales.
-  const menuSearch = $('.menu .search');
-  menuSearch.innerHTML = '<input type="search" aria-label="Buscar productos" placeholder="⌕  Busca un producto o ingrediente">';
-  const ideaSearch = $('.community .search');
-  ideaSearch.innerHTML = '<input type="text" maxlength="120" aria-label="Tu idea" placeholder="Cuéntanos qué te gustaría probar...">';
-  const nameSearch = $('.checkout .search');
-  nameSearch.innerHTML = '<input id="customer-name" type="text" maxlength="60" aria-label="Nombre del cliente" placeholder="Escribe tu nombre">';
-
-  // Datos de productos tomados de las tarjetas del menú.
-  const productData = $$('.menu .product').map((card, index) => ({
-    id: `p${index}`, name: $('b', card).textContent.trim(),
-    price: Number($('strong', card).textContent.replace(/[^0-9]/g,'')),
-    image: $('img', card).getAttribute('src'), card
-  }));
-  const breakfast = {id:'breakfast',name:'Desayuno de la casa',price:8000,image:'assets/product_breakfast.jpg'};
-  const coffee = {id:'coffee',name:'Café helado',price:6500,image:'assets/product_coffee.jpg'};
-  const findProduct = card => {
-    if (card.classList.contains('product')) return productData.find(p => p.card === card);
-    if (card.classList.contains('breakfast-hero') || card.closest('.breakfast')) return breakfast;
-    if (card.classList.contains('feature')) return coffee;
-    const title = $('b', card)?.textContent?.trim();
-    return productData.find(p => p.name === title) || coffee;
-  };
-  function addProduct(product, amount=1) {
-    if (!product) return;
-    const current = cart.get(product.id) || {...product, quantity:0};
-    current.quantity += amount;
-    if (current.quantity <= 0) cart.delete(product.id); else cart.set(product.id,current);
-    updateCart();
-    notify(`${product.name} añadido al pedido`);
+  function replaceWithInput(container, options) {
+    const {ariaLabel, ...attributes} = options;
+    const input = document.createElement('input');
+    Object.assign(input, attributes);
+    input.setAttribute('aria-label', ariaLabel);
+    container.replaceChildren(input);
+    return input;
   }
+
+  const menuSearch = replaceWithInput($('.menu .search'), {
+    type:'search',
+    maxLength:80,
+    ariaLabel:'Buscar productos',
+    placeholder:'⌕  Busca un producto o ingrediente'
+  });
+  const ideaInput = replaceWithInput($('.community .search'), {
+    type:'text',
+    maxLength:120,
+    ariaLabel:'Tu idea de producto',
+    placeholder:'Cuéntanos qué te gustaría probar...'
+  });
+  const customerName = replaceWithInput($('.checkout .search'), {
+    type:'text',
+    id:'customer-name',
+    maxLength:60,
+    autoComplete:'name',
+    ariaLabel:'Nombre del cliente',
+    placeholder:'Escribe tu nombre'
+  });
+
+  const products = new Map($$('.menu .product').map(card => {
+    const id = card.dataset.productId;
+    return [id, {
+      id,
+      name:$('b', card).textContent.trim(),
+      price:Number($('strong', card).textContent.replace(/[^\d]/g, '')),
+      image:$('img', card).getAttribute('src')
+    }];
+  }));
+  const feature = $('.home .feature');
+  products.set('coffee-combo', {
+    id:'coffee-combo',
+    name:'Café helado con acompañamiento',
+    price:Number($('strong', feature).textContent.replace(/[^\d]/g, '')),
+    image:$('img', feature).getAttribute('src')
+  });
+
+  const orderItems = $('.checkout .order-items');
+  const emptyCart = $('.checkout .empty-cart');
+  const cartButton = $('.menu [data-open-checkout]');
+
   function updateCart() {
     const items = [...cart.values()];
-    const count = items.reduce((sum,item)=>sum+item.quantity,0);
-    const total = items.reduce((sum,item)=>sum+item.price*item.quantity,0);
-    $$('.cart-count').forEach(el=>el.textContent=count);
-    const cartButton = $('.menu .wide.dark');
-    if (cartButton) cartButton.innerHTML = `<span class="cart-count">${count}</span> · Ver mi pedido <span>${money(total)} ›</span>`;
-    const checkout = $('.checkout .screen-content');
-    $$('.checkout .order-item').forEach(el=>el.remove());
-    const pickup = $('.checkout .pickup');
-    items.forEach(item=>{
-      const row=document.createElement('article'); row.className='order-item';
-      row.innerHTML=`<img alt="" src="${item.image}"><div><b>${item.name}</b><small>Preparado para recoger</small><strong>${money(item.price*item.quantity)}</strong></div><span></span>`;
-      const controls=$('span',row); controls.textContent=`− ${item.quantity} +`; controls.title='Pulsa para quitar una unidad';
-      controls.style.cursor='pointer'; controls.addEventListener('click',()=>addProduct(item,-1));
-      checkout.insertBefore(row,pickup);
+    const count = items.reduce((sum, item) => sum + item.quantity, 0);
+    const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    $$('.cart-count').forEach(element => { element.textContent = count; });
+    $('.menu [data-open-checkout] span:last-child').textContent = `${money(total)} ›`;
+    $('.checkout .order-summary').textContent = `${count} ${count === 1 ? 'producto' : 'productos'} · Todo listo para recoger`;
+    $('.checkout .totals p:first-child b').textContent = money(total);
+    $('.checkout .totals h3 strong').textContent = money(total);
+    emptyCart.hidden = count > 0;
+    orderItems.replaceChildren();
+
+    items.forEach(item => {
+      const row = document.createElement('article');
+      row.className = 'order-item';
+
+      const image = document.createElement('img');
+      image.src = item.image;
+      image.alt = '';
+
+      const details = document.createElement('div');
+      const name = document.createElement('b');
+      name.textContent = item.name;
+      const note = document.createElement('small');
+      note.textContent = 'Preparado para recoger';
+      const price = document.createElement('strong');
+      price.textContent = money(item.price * item.quantity);
+      details.append(name, note, price);
+
+      const controls = document.createElement('div');
+      controls.className = 'quantity-controls';
+      const decrease = document.createElement('button');
+      decrease.type = 'button';
+      decrease.textContent = '−';
+      decrease.setAttribute('aria-label', `Quitar una unidad de ${item.name}`);
+      decrease.addEventListener('click', () => changeCart(item.id, -1));
+      const quantity = document.createElement('span');
+      quantity.textContent = item.quantity;
+      quantity.setAttribute('aria-label', `Cantidad: ${item.quantity}`);
+      const increase = document.createElement('button');
+      increase.type = 'button';
+      increase.textContent = '+';
+      increase.setAttribute('aria-label', `Añadir una unidad de ${item.name}`);
+      increase.addEventListener('click', () => changeCart(item.id, 1));
+      controls.append(decrease, quantity, increase);
+
+      row.append(image, details, controls);
+      orderItems.append(row);
     });
-    $('.checkout .sub').textContent=`${count} ${count===1?'producto':'productos'} · Todo listo para recoger`;
-    const totalBox=$('.totals');
-    totalBox.innerHTML=`<p>Subtotal <b>${money(total)}</b></p><p>Recogida en cafetería <b>Sin costo</b></p><hr><h3>Total a pagar <strong>${money(total)}</strong></h3>`;
   }
-  $$('.add').forEach(button=>button.addEventListener('click',()=>{
-    const card=button.closest('.product, .feature, .breakfast');
-    if (button.closest('.breakfast')) addProduct(breakfast);
-    else addProduct(findProduct(card));
-  }));
-  $('.menu .wide.dark')?.addEventListener('click',()=>showScreen('checkout'));
 
-  // Búsqueda y filtros del menú.
-  const searchInput=$('.menu .search input');
-  let activeFilter='Todo';
-  function filterProducts(){
-    const term=searchInput.value.toLocaleLowerCase('es');
-    $$('.menu .product').forEach(card=>{
-      const text=card.textContent.toLocaleLowerCase('es');
-      const category=activeFilter==='Todo' ||
-        (activeFilter==='Comidas' && /sandwich|desayuno/.test(text)) ||
-        (activeFilter==='Bebidas' && /café|soda/.test(text)) ||
-        (activeFilter==='Calientes' && /desayuno/.test(text)) ||
-        (activeFilter==='Frías' && /frío|café helado|soda/.test(text)) ||
-        (activeFilter==='Tostas' && /sandwich/.test(text));
-      card.hidden=!(text.includes(term)&&category);
-    });
+  function changeCart(id, amount) {
+    const product = products.get(id);
+    if (!product) return;
+    const current = cart.get(id) || {...product, quantity:0};
+    current.quantity += amount;
+    if (current.quantity <= 0) cart.delete(id);
+    else cart.set(id, current);
+    updateCart();
   }
-  searchInput.addEventListener('input',filterProducts);
-  $$('.chips span').forEach(chip=>chip.addEventListener('click',()=>{
-    activeFilter=chip.textContent.trim();
-    $$('.chips span').forEach(item=>item.classList.toggle('chosen',item===chip));
-    filterProducts();
-  }));
 
-  // Opciones de día, hora y método de pago.
-  $$('.choice').forEach(group=>group.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
-    group.querySelectorAll('button').forEach(item=>item.classList.remove('selected'));
-    button.classList.add('selected');
-  })));
-  const qty=$('.qty');
-  $('.plus')?.addEventListener('click',()=>qty.textContent=Number(qty.textContent)+1);
-  $('.minus')?.addEventListener('click',()=>qty.textContent=Math.max(0,Number(qty.textContent)-1));
-
-  // Votación local de demostración y envío de ideas.
-  $$('.vote').forEach(vote=>{
-    vote.tabIndex=0; vote.style.cursor='pointer';
-    vote.addEventListener('click',()=>{
-      $$('.vote').forEach(item=>item.style.outline='none');
-      vote.style.outline='2px solid var(--red)';
-      notify(`Voto registrado: ${$('span',vote).textContent.trim()}`);
+  $$('[data-add-product]').forEach(button => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.addProduct;
+      const product = products.get(id);
+      if (!product) return;
+      const isBreakfastScreen = button.closest('.breakfast');
+      const quantity = isBreakfastScreen ? Number($('.breakfast .qty').textContent) : 1;
+      for (let unit=0; unit<quantity; unit++) changeCart(id, 1);
+      notify(`Añadido al pedido: ${product.name} × ${quantity}.`);
     });
   });
-  $$('.community .confirm').forEach(button=>button.addEventListener('click',()=>{
-    if(button.textContent.includes('Enviar')){
-      const idea=$('.community .search input').value.trim();
-      if(!idea){notify('Escribe primero tu idea');return;}
-      $('.community .search input').value=''; notify('¡Gracias! Tu idea fue registrada.');
-    } else notify('¡Gracias por conocer nuestro equipo!');
-  }));
 
-  // Confirmación del pedido (demo: no procesa pagos reales).
-  $('.checkout .confirm')?.addEventListener('click',()=>{
-    const name=$('#customer-name').value.trim();
-    if(!cart.size){notify('Tu pedido está vacío');return;}
-    if(!name){notify('Escribe tu nombre para continuar');$('#customer-name').focus();return;}
-    const orderNumber=Math.floor(1000+Math.random()*9000);
-    notify(`¡Pedido #${orderNumber} registrado, ${name}!`);
-    cart.clear(); updateCart(); $('#customer-name').value='';
-    setTimeout(()=>showScreen('inicio'),1800);
+  cartButton.addEventListener('click', () => showScreen('checkout', true));
+  updateCart();
+
+  let activeFilter = 'todo';
+  const productCards = $$('.menu .product');
+  const resultCount = $('.menu .list-head span');
+  const emptyResults = $('.menu .empty-results');
+  function filterProducts() {
+    const term = normalize(menuSearch.value.trim());
+    let visibleCount = 0;
+    productCards.forEach(card => {
+      const categories = normalize(card.dataset.categories).split(/\s+/);
+      const matchesTerm = normalize(card.textContent).includes(term);
+      const matchesCategory = activeFilter === 'todo' || categories.includes(activeFilter);
+      card.hidden = !(matchesTerm && matchesCategory);
+      if (!card.hidden) visibleCount++;
+    });
+    resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'producto' : 'productos'}`;
+    emptyResults.hidden = visibleCount > 0;
+  }
+  menuSearch.addEventListener('input', filterProducts);
+  $$('.chips button').forEach(button => {
+    button.addEventListener('click', () => {
+      activeFilter = normalize(button.textContent.trim());
+      $$('.chips button').forEach(chip => {
+        const selected = chip === button;
+        chip.classList.toggle('chosen', selected);
+        chip.setAttribute('aria-pressed', String(selected));
+      });
+      filterProducts();
+    });
+  });
+  filterProducts();
+
+  function selectChoice(group, selectedButton) {
+    $$('button', group).forEach(button => {
+      const selected = button === selectedButton;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    if (group.dataset.pickup) updatePickup();
+  }
+
+  function updatePickup() {
+    const day = $('.breakfast [data-pickup="day"] .selected')?.textContent.trim() || 'Hoy';
+    const time = $('.breakfast [data-pickup="time"] .selected')?.textContent.trim() || '9:30 a. m.';
+    $('.checkout .pickup h2').textContent = `${day} · ${time}`;
+  }
+
+  $$('.choice').forEach(group => {
+    $$('button', group).forEach(button => {
+      button.addEventListener('click', () => selectChoice(group, button));
+    });
+  });
+  updatePickup();
+
+  const breakfastQuantity = $('.breakfast .qty');
+  const breakfastPrice = products.get('breakfast').price;
+  function changeBreakfastQuantity(amount) {
+    const quantity = Math.min(10, Math.max(1, Number(breakfastQuantity.textContent) + amount));
+    breakfastQuantity.textContent = quantity;
+    $('.breakfast [data-add-product="breakfast"] span').textContent = money(breakfastPrice * quantity);
+  }
+  $('.breakfast .plus').addEventListener('click', () => changeBreakfastQuantity(1));
+  $('.breakfast .minus').addEventListener('click', () => changeBreakfastQuantity(-1));
+
+  const votes = $$('.vote');
+  const voteCounts = votes.map(vote => Number(vote.dataset.votes));
+  let selectedVote = -1;
+  function renderVotes() {
+    const total = voteCounts.reduce((sum, count) => sum + count, 0);
+    let assigned = 0;
+    votes.forEach((vote, index) => {
+      const percentage = index === votes.length - 1
+        ? 100 - assigned
+        : Math.round(voteCounts[index] / total * 100);
+      assigned += percentage;
+      $('b', vote).textContent = `${percentage}%`;
+      $('i', vote).style.width = `${percentage}%`;
+      vote.setAttribute('aria-pressed', String(index === selectedVote));
+    });
+  }
+  votes.forEach((vote, index) => {
+    vote.addEventListener('click', () => {
+      if (selectedVote === index) {
+        notify('Ya registraste tu voto en esta demostración local.');
+        return;
+      }
+      if (selectedVote >= 0) voteCounts[selectedVote]--;
+      voteCounts[index]++;
+      selectedVote = index;
+      renderVotes();
+      notify(`Voto registrado: ${$('span', vote).textContent.trim()} (demostración local)`);
+    });
+  });
+
+  $('[data-send-idea]').addEventListener('click', () => {
+    const idea = ideaInput.value.trim();
+    if (!idea) {
+      notify('Escribe primero tu idea.');
+      ideaInput.focus();
+      return;
+    }
+    ideaInput.value = '';
+    notify('¡Gracias por compartir tu idea! (Demostración local; no se envía.)');
+  });
+  $('[data-team-message]').addEventListener('click', () => {
+    notify('¡Gracias por conocer al equipo de la cafetería!');
+  });
+
+  $('.checkout .confirm').addEventListener('click', () => {
+    if (!cart.size) {
+      notify('Tu pedido está vacío. Agrega algo del menú para continuar.');
+      return;
+    }
+    const name = customerName.value.trim();
+    if (!name) {
+      notify('Escribe tu nombre para continuar.');
+      customerName.focus();
+      return;
+    }
+    const payment = $('.checkout [data-payment] .selected').textContent.trim();
+    const orderNumber = Math.floor(1000 + Math.random() * 9000);
+    notify(`Pedido #${orderNumber} registrado para ${name}. Pago: ${payment}. (Demostración local)`);
+    cart.clear();
+    updateCart();
+    customerName.value = '';
   });
 })();

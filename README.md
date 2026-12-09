@@ -13,6 +13,8 @@ Sitio web responsivo, desarrollado con enfoque mobile first, para la cafetería 
 
 El enfoque del proyecto es de **mantenimiento**: que el cliente nunca pierda tiempo, siempre sepa qué hay disponible y compre ordenado y rápido.
 
+> **Alcance actual:** es una demostración front-end. El catálogo y las votaciones usan datos de ejemplo; el carrito y las selecciones funcionan durante la sesión, pero no se consultan inventarios reales, no se envían pedidos y no se procesan pagos.
+
 ### 1. Problema desde el cliente
 
 #### 1.1 Clientes insatisfechos porque no conocen la disponibilidad de productos
@@ -29,7 +31,7 @@ El enfoque del proyecto es de **mantenimiento**: que el cliente nunca pierda tie
 - Alertas de mantenimiento preventivo: revisión diaria de inventario, neveras, vitrinas y máquinas antes de abrir.
 - Mantenimiento de la experiencia: orden, limpieza, señalización clara de filas y tiempos de espera visibles.
 
-**Cómo lo resuelve la landing page:** el menú muestra cuántas unidades quedan ("12 disponibles"), cuándo se actualizó ("Actualizado hace 1 min") y marca los productos agotados como **"Agotada por hoy"**, sin permitir añadirlos al pedido.
+**Cómo se representa en la landing page:** el catálogo permite explorar y filtrar productos de ejemplo. La disponibilidad no está conectada a un inventario real.
 
 #### 1.2 Aglomeración y desorden al comprar
 
@@ -44,7 +46,7 @@ El enfoque del proyecto es de **mantenimiento**: que el cliente nunca pierda tie
 - Mantenimiento de flujo: definir zona de pedido, zona de espera y zona de entrega para que no se crucen.
 - Mantenimiento de equipos: que las 2 cajas, la impresora de tickets y el datáfono siempre funcionen, sin fallas en hora pico.
 
-**Cómo lo resuelve la landing page:** el estudiante arma su pedido, elige la hora de recogida, paga (Nequi o al recoger) y recibe su **número de pedido** para retirarlo en el mostrador de pedidos, sin hacer fila.
+**Cómo se representa en la landing page:** el estudiante puede armar un carrito de demostración, elegir una hora y un método de pago, y ver un número de confirmación local. No se envía el pedido ni se realiza un cobro.
 
 > **En resumen:** que el cliente nunca pierda tiempo, siempre sepa qué hay disponible y compre ordenado y rápido.
 
@@ -67,8 +69,8 @@ El enfoque del proyecto es de **mantenimiento**: que el cliente nunca pierda tie
 
 Ofrecer a la comunidad estudiantil de la UFPSO una interfaz móvil **innovadora, atractiva y fácil de entender**, donde puedan:
 
-- Consultar un **menú siempre actualizado**, con la disponibilidad de cada producto a la vista.
-- **Pedir con anticipación y recoger sin hacer fila.**
+- Explorar un **catálogo de ejemplo** desde una interfaz móvil.
+- Armar un pedido de demostración y revisar el total antes de confirmarlo localmente.
 - Filtrar los productos por **tipo (comidas o bebidas) y por temperatura (calientes o frías)**.
 - Apartar desayunos para el día y la hora que prefieran.
 - Conocer los nuevos sabores, **votar por el próximo producto** y proponer sus propias ideas.
@@ -94,36 +96,32 @@ Ofrecer a la comunidad estudiantil de la UFPSO una interfaz móvil **innovadora,
 
 Secciones de la página (navegación principal: **Inicio, Menú, Desayunos, Comunidad y Mi pedido**):
 
-###  Inicio
-- Mensaje de bienvenida "Tu pausa, tu momento" con indicador **"Menú al día"**.
-- Destacado del día (por ejemplo, café helado + almohábana).
-- Sección **"Los del parche"** con los productos favoritos, su temperatura y unidades disponibles.
-- Acceso a la votación de nuevos sabores.
+### Inicio
+- Mensaje de bienvenida "Tu pausa, tu momento" y producto destacado.
+- Añadir el destacado y los productos favoritos al carrito.
+- Accesos a las secciones de menú, desayunos, comunidad y pedido.
 
 ###  Menú
 - Buscador de productos o ingredientes.
-- Filtros por **Todo / Comidas / Bebidas** y por **Todas / Calientes / Frías**.
-- Etiqueta de temperatura y **unidades disponibles** en cada producto.
-- Indicador **"Actualizado hace 1 min"**.
-- Productos agotados marcados como **"Agotada por hoy"** y bloqueados para el pedido.
-- Resumen del pedido con total en pesos colombianos (COP).
+- Filtros por **Todo / Comidas / Bebidas / Desayunos / Calientes / Frías**.
+- Añadir productos y consultar el conteo del carrito y su total en pesos colombianos (COP).
+- Mensaje cuando la búsqueda o los filtros no encuentran productos.
 
 ###  Desayunos
-- Desayuno de la casa con descripción, precio y aviso de alergias.
-- Contador de **desayunos restantes**.
-- Reserva por **día (hoy o mañana)** y **hora de recogida**, con selector de cantidad.
+- Desayuno de la casa con descripción y precio.
+- Selección de **día (hoy o mañana)** y **hora de recogida**, con selector de cantidad.
+- El horario seleccionado se muestra en el resumen del pedido.
 
 ###  Pedido (checkout)
-- Resumen de productos con cantidades.
-- **Recogida sin hacer fila** en el mostrador de pedidos, con hora de recogida editable.
-- Nombre del cliente y método de pago: **Nequi** o **al recoger**.
-- Subtotal y total a pagar; el número de pedido se muestra al completar el pago.
-- Verificación de disponibilidad antes de confirmar.
+- Resumen dinámico de productos, cantidades y total; permite aumentar o quitar unidades.
+- Nombre del cliente, horario de recogida y selección de método de pago: **Nequi** o **al recoger**.
+- Validación de carrito vacío y nombre antes de mostrar una confirmación local.
+- **No procesa pagos ni transmite pedidos**: requiere servicios de backend para hacerlo.
 
 ###  Comunidad
 - **Nuevo lanzamiento** destacado (por ejemplo, la soda de maracuyá).
-- **Votación** del próximo producto (un voto por estudiante) con resultados en porcentaje.
-- Formulario para **enviar una idea** de producto.
+- Votación interactiva de ejemplo con porcentajes que se actualizan en la sesión.
+- Formulario que valida una idea y muestra una confirmación local; no la envía a un servidor.
 - Sección **"Detrás de cada pausa"** para reconocer al equipo de la cafetería.
 
 
