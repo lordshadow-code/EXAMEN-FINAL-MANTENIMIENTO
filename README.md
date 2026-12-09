@@ -99,6 +99,7 @@ El sitio funciona como una aplicación de una sola página con cinco secciones:
 
 ### ⚙️ Características generales
 - **Diseño responsivo:** menú inferior tipo app en celular y barra de navegación superior en pantallas grandes.
+- **Tema claro y oscuro:** botón disponible en la barra superior, con preferencia guardada en el navegador.
 - Navegación por URL (`#menu`, `#checkout`, etc.) compatible con los botones atrás y adelante del navegador.
 - Notificaciones tipo *toast* para dar retroalimentación al usuario.
 - Accesibilidad: etiquetas ARIA, `aria-live` y botones con tamaño táctil adecuado.

@@ -10,6 +10,27 @@
     --cream: #fbfaf4;
     --ink: #56151a;
     --muted: #9b8c86;
+    --surface: #ffffff;
+    --surface-soft: #f7f4ee;
+    --surface-muted: #f1e1df;
+    --border: #eee8e3;
+    --background: #f6eeee;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --wine: #f0b5b7;
+    --red: #ed858b;
+    --coral: #b85f67;
+    --pink: #171012;
+    --cream: #21191a;
+    --ink: #f7eeee;
+    --muted: #c1b2af;
+    --surface: #2b2223;
+    --surface-soft: #332829;
+    --surface-muted: #402e30;
+    --border: #4a393a;
+    --background: #171012;
 }
 
 html {
@@ -18,7 +39,7 @@ html {
 
 body {
     margin: 0;
-    background: var(--pink);
+    background: var(--background);
     font-family: Arial,Helvetica,sans-serif;
     color: var(--ink);
     font-size: 12px;
@@ -844,6 +865,86 @@ p {
 .toast.show {
     opacity: 1;
     transform: translate(-50%,0);
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    margin-left: 10px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--red);
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .bottom-nav,
+html[data-theme="dark"] .phone {
+    background: var(--cream);
+}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .bottom-nav,
+html[data-theme="dark"] .phone,
+html[data-theme="dark"] .search,
+html[data-theme="dark"] .choice button,
+html[data-theme="dark"] .counter,
+html[data-theme="dark"] .quantity-controls,
+html[data-theme="dark"] .quantity-controls button,
+html[data-theme="dark"] .two-dishes article,
+html[data-theme="dark"] .chips button,
+html[data-theme="dark"] .product,
+html[data-theme="dark"] .order-item,
+html[data-theme="dark"] .empty-cart {
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .bottom-nav,
+html[data-theme="dark"] .search,
+html[data-theme="dark"] .choice button,
+html[data-theme="dark"] .counter,
+html[data-theme="dark"] .quantity-controls,
+html[data-theme="dark"] .quantity-controls button,
+html[data-theme="dark"] .two-dishes article,
+html[data-theme="dark"] .chips button,
+html[data-theme="dark"] .product,
+html[data-theme="dark"] .order-item,
+html[data-theme="dark"] .empty-cart {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .notice,
+html[data-theme="dark"] .flavor {
+    background: var(--surface-muted);
+}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .bottom-nav,
+html[data-theme="dark"] .search,
+html[data-theme="dark"] .empty-cart,
+html[data-theme="dark"] .empty-results,
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .meta,
+html[data-theme="dark"] .totals,
+html[data-theme="dark"] .fine,
+html[data-theme="dark"] .topbar small,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .list-head span,
+html[data-theme="dark"] .two-dishes small,
+html[data-theme="dark"] .product small,
+html[data-theme="dark"] .order-item small {
+    color: var(--muted);
+}
+
+html[data-theme="dark"] .choice button.selected {
+    background: var(--red);
+    color: #21191a;
 }
 
 button {

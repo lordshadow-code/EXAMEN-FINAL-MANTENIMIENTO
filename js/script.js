@@ -5,6 +5,33 @@
   const cart = new Map();
   let toastTimer;
 
+  const savedTheme = localStorage.getItem('cafeteria-theme');
+  const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : preferredTheme;
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('cafeteria-theme', theme);
+    $$('.theme-toggle').forEach(button => {
+      const isDark = theme === 'dark';
+      button.textContent = isDark ? '☀' : '☾';
+      button.setAttribute('aria-label', isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+      button.setAttribute('title', isDark ? 'Tema claro' : 'Tema oscuro');
+      button.setAttribute('aria-pressed', String(isDark));
+    });
+  }
+
+  $$('.topbar').forEach(topbar => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-toggle';
+    button.addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+    topbar.append(button);
+  });
+  applyTheme(initialTheme);
+
   const money = value => '$' + value.toLocaleString('es-CO');
   const normalize = value => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const notify = message => {
