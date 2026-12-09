@@ -3,16 +3,17 @@
 
 ##   INTEGRANTES Y ROLES
 
-\\YEILYTH TATIANA GUERRERO TRIGOS\\ "0192845" *ROL*/ lider, analisis, diseño tecnico de la estructura visual y funcional junto con la arquitectura en figma, pdfs con argumentacion del proyecto, readme, organizacion, planteamiento de ideas, propuestas de mantenimiento pruebas y validacion 
+\\YEILYTH TATIANA GUERRERO TRIGOS\\ "0192845" 
+**ROL**/ lider, analisis, diseño tecnico de la estructura visual y funcional junto con la arquitectura en figma, pdfs con argumentacion del proyecto, readme, organizacion, planteamiento de ideas, propuestas de mantenimiento pruebas y validacion 
 
 \\ KAROL NATALIA OSPINO PACHECO\\ "0192700" 
-*ROL*/ analista y planificador, aportador de ideas y planteamineto del problema, diseño de la solucion visual y su estructura en figma, documentador de la estructura estetica, organizacion y estructura de pdfs con la argumentacion actualizada, ajustes del readme e informes detallados.
+**ROL**/ analista y planificador, aportador de ideas y planteamineto del problema, diseño de la solucion visual y su estructura en figma, documentador de la estructura estetica, organizacion y estructura de pdfs con la argumentacion actualizada, ajustes del readme e informes detallados.
 
 \\JUAN PABLO OJEDA BECERRA\\ "0192845" 
-*ROL*/ desarrollador, codigo html, estructura css, creador del repositorio y su despliegue, fusionador y adaptador de ideas y requisitos de navegacion html5 y css3, implementacion de tecnologias, y adaptabilidad para dispositivos wireframes 
+**ROL**/ desarrollador, codigo html, estructura css, creador del repositorio y su despliegue, fusionador y adaptador de ideas y requisitos de navegacion html5 y css3, implementacion de tecnologias, y adaptabilidad para dispositivos wireframes 
 
 \\JONATHAN MAX PAEZ\\ "0192848"  
-*ROL*/ implementador, ajustes de codigo correccion de errores, mejorar css, mejorar estructura organizacional del proyecto en carpetas, implementando requisitos javaScript con funciomalidades optimizacion, organizacion y estructuracion activa de recursos.
+**ROL**/ implementador, ajustes de codigo correccion de errores, mejorar css, mejorar estructura organizacional del proyecto en carpetas, implementando requisitos javaScript con funciomalidades optimizacion, organizacion y estructuracion activa de recursos.
 
 
 Sitio web responsivo, desarrollado con enfoque mobile first, para la cafetería de la **Universidad Francisco de Paula Santander Ocaña (UFPSO)**, Norte de Santander, Colombia.
@@ -24,205 +25,145 @@ https://www.figma.com/design/HFX8KQXDlPTrnwSqyzKge0/YEILYTH-TATIANA-GUERRERO-TRI
 https://lordshadow-code.github.io/EXAMEN-FINAL-MANTENIMIENTO/
 
 
-## 📌 Descripción del proyecto
+# ☕ Cafetería UFPSO
 
-**Cafetería UFPSO** es una landing page con el propósito de presentar la **PROPUESTA: SISTEMA CAFETERÍA UFPSO**, una solución pensada para que los estudiantes universitarios vean qué hay disponible, pidan desde el celular y recojan sin hacer fila.
+> Una solución pensada para que los estudiantes universitarios vean qué hay disponible, pidan desde el celular y recojan sin hacer fila.
 
-El enfoque del proyecto es de **mantenimiento**: que el cliente nunca pierda tiempo, siempre sepa qué hay disponible y compre ordenado y rápido.
-
-> **Alcance actual:** es una demostración front-end. El catálogo y las votaciones usan datos de ejemplo; el carrito y las selecciones funcionan durante la sesión, pero no se consultan inventarios reales, no se envían pedidos y no se procesan pagos.
-
-### 1. Problema desde el cliente
-
-#### 1.1 Clientes insatisfechos porque no conocen la disponibilidad de productos
-
-- El cliente hace fila, llega a caja y le dicen "ya no hay".
-- Pierde tiempo, se frustra y se va sin comprar.
-- No hay forma de saber antes qué hay y qué no hay.
-- Esto genera mala reputación de la cafetería dentro de la universidad.
-
-**Solución desde mantenimiento:**
-
-- Pantalla / tablero de disponibilidad en tiempo real en la entrada y en el celular.
-- Menú digital que se actualiza solo: si se acaba un producto, desaparece o sale como "Agotado".
-- Alertas de mantenimiento preventivo: revisión diaria de inventario, neveras, vitrinas y máquinas antes de abrir.
-- Mantenimiento de la experiencia: orden, limpieza, señalización clara de filas y tiempos de espera visibles.
-
-**Cómo se representa en la landing page:** el catálogo permite explorar y filtrar productos de ejemplo. La disponibilidad no está conectada a un inventario real.
-
-#### 1.2 Aglomeración y desorden al comprar
-
-- Todos llegan a la misma hora (descanso entre clases) y se forma un cuello de botella.
-- No hay turnos, no hay pedido anticipado y todos preguntan lo mismo en caja.
-- El cliente pierde 15-20 minutos solo para comprar un café.
-
-**Solución desde mantenimiento:**
-
-- Sistema de pedidos anticipados: el cliente pide desde el celular y recoge con su código.
-- Sistema de turnos / colas ordenadas: número de turno en pantalla.
-- Mantenimiento de flujo: definir zona de pedido, zona de espera y zona de entrega para que no se crucen.
-- Mantenimiento de equipos: que las 2 cajas, la impresora de tickets y el datáfono siempre funcionen, sin fallas en hora pico.
-
-**Cómo se representa en la landing page:** el estudiante puede armar un carrito de demostración, elegir una hora y un método de pago, y ver un número de confirmación local. No se envía el pedido ni se realiza un cobro.
-
-> **En resumen:** que el cliente nunca pierda tiempo, siempre sepa qué hay disponible y compre ordenado y rápido.
-
----
-
-## 👥 Integrantes
-
-| Nombre | Rol |
-|--------|-----|
-| Yeilyth Tatiana Guerrero Trigos | Diseño figma / Desarrollo pdf sdlc, README.md |
-| _ Juan Pablo Ojeda Becerra  |  implementacion /Codigo html / css |
-| _ Karol Natalia Ospino Pacheco:0192700 | Diseño / ideas, |
-| _Nombre del integrante 3_ | _Rol_ |
+**Proyecto final de la asignatura Mantenimiento de Software**
+Universidad Francisco de Paula Santander Ocaña (UFPSO) · Norte de Santander, Colombia
 
 
-
----
 
 ## 🎯 Objetivo de la landing page
 
-Ofrecer a la comunidad estudiantil de la UFPSO una interfaz móvil **innovadora, atractiva y fácil de entender**, donde puedan:
+La Cafetería UFPSO es un sitio web responsivo, desarrollado con enfoque **mobile first**, dirigido a los **estudiantes universitarios** del campus de la UFPSO en Ocaña.
 
-- Explorar un **catálogo de ejemplo** desde una interfaz móvil.
-- Armar un pedido de demostración y revisar el total antes de confirmarlo localmente.
-- Filtrar los productos por **tipo (comidas o bebidas) y por temperatura (calientes o frías)**.
-- Apartar desayunos para el día y la hora que prefieran.
-- Conocer los nuevos sabores, **votar por el próximo producto** y proponer sus propias ideas.
-- Conocer y agradecer al equipo que está a cargo de la cafetería.
+**Problema que resuelve:** entre clase y clase el tiempo es corto y las filas en la cafetería lo hacen más corto. Además, el estudiante no sabe de antemano qué productos hay disponibles ni cuánto cuestan.
+
+**Qué ofrece el sitio:**
+
+- Consultar el menú del día con precios claros antes de llegar a la cafetería.
+- Armar el pedido desde el celular y elegir la hora de recogida.
+- Recoger en el mostrador sin hacer fila.
+- Participar en la comunidad votando por nuevos sabores y enviando ideas.
+
+>  **Prototipo de demostración:** el sitio no realiza cobros ni envía pedidos reales a la cafetería. Los votos, ideas y pedidos se manejan solo de forma local en el navegador.
 
 ---
 
 ## 🛠️ Tecnologías utilizadas
 
-| Tecnología | Uso |
-|-----------|-----|
-| **Figma** | Diseño de la interfaz y prototipo móvil (iPhone 13/14) |
-| **Visual Studio Code** | Editor de código |
-| **HTML5** | Estructura de la página |
-| **CSS3** | Estilos, diseño responsive (Flexbox / Grid) |
-| **JavaScript** | Interactividad: filtros, búsqueda, pedido, votación y navegación |
-| **Git y GitHub** | Control de versiones y repositorio |
-| **GitHub Pages / Netlify** | Publicación del sitio web |
+| Tecnología | Uso en el proyecto |
+|---|---|
+| **HTML5** | Estructura semántica (`main`, `section`, `header`, `nav`, `article`, `aside`) y atributos de accesibilidad (`aria-label`, `aria-live`, `aria-pressed`). |
+| **CSS3** | Diseño responsivo con Flexbox, Grid, variables CSS (`:root`), media queries (`max-width: 650px`, `900px`, `min-width: 1500px`), animaciones y transiciones. |
+| **JavaScript (vanilla)** | Navegación entre pantallas, filtros y búsqueda, carrito de compras, votaciones y notificaciones. Sin librerías externas. |
+| **Figma** | Diseño técnico, arquitectura de la interfaz y wireframes. |
+| **Git y GitHub** | Control de versiones y repositorio del proyecto. |
+| **GitHub Pages** | Despliegue y publicación del sitio. |
 
 ---
 
-##  Funcionalidades
+##  Funcionalidades implementadas
 
-Secciones de la página (navegación principal: **Inicio, Menú, Desayunos, Comunidad y Mi pedido**):
+El sitio funciona como una aplicación de una sola página con cinco secciones:
 
-### Inicio
-- Mensaje de bienvenida "Tu pausa, tu momento" y producto destacado.
-- Añadir el destacado y los productos favoritos al carrito.
-- Accesos a las secciones de menú, desayunos, comunidad y pedido.
+###  Inicio
+- Saludo y producto destacado del día (*Un respiro bien frío*, café helado con acompañante).
+- Sección "Los del parche" con productos destacados.
+- Botones para añadir productos directamente al pedido.
 
 ###  Menú
-- Buscador de productos o ingredientes.
-- Filtros por **Todo / Comidas / Bebidas / Desayunos / Calientes / Frías**.
-- Añadir productos y consultar el conteo del carrito y su total en pesos colombianos (COP).
-- Mensaje cuando la búsqueda o los filtros no encuentran productos.
+- **Buscador** en tiempo real por nombre o ingrediente, que ignora tildes y mayúsculas.
+- **Filtros por categoría:** Todo, Comidas, Bebidas, Desayunos, Calientes y Frías.
+- Contador dinámico de productos visibles y mensaje cuando no hay resultados.
+- Botón flotante con la cantidad de productos y el total del pedido.
 
-###  Desayunos
-- Desayuno de la casa con descripción y precio.
-- Selección de **día (hoy o mañana)** y **hora de recogida**, con selector de cantidad.
-- El horario seleccionado se muestra en el resumen del pedido.
+### 🍳 Desayunos
+- Selección del día de recogida (Hoy o Mañana).
+- Selección de la hora (8:00, 8:30 o 9:00 a. m.).
+- Selector de cantidad (de 1 a 10) con precio actualizado automáticamente.
 
-###  Pedido (checkout)
-- Resumen dinámico de productos, cantidades y total; permite aumentar o quitar unidades.
-- Nombre del cliente, horario de recogida y selección de método de pago: **Nequi** o **al recoger**.
-- Validación de carrito vacío y nombre antes de mostrar una confirmación local.
-- **No procesa pagos ni transmite pedidos**: requiere servicios de backend para hacerlo.
+### 🛒 Mi pedido
+- Resumen del carrito con aumento y reducción de cantidades.
+- Cálculo automático de subtotal y total.
+- Horario de recogida sincronizado con la selección de Desayunos.
+- Campo de nombre y método de pago (Nequi o Al recoger).
+- Validaciones: avisa si el pedido está vacío o si falta el nombre.
+- Confirmación con número de pedido (simulado).
 
-###  Comunidad
-- **Nuevo lanzamiento** destacado (por ejemplo, la soda de maracuyá).
-- Votación interactiva de ejemplo con porcentajes que se actualizan en la sesión.
-- Formulario que valida una idea y muestra una confirmación local; no la envía a un servidor.
-- Sección **"Detrás de cada pausa"** para reconocer al equipo de la cafetería.
+### 💬 Comunidad
+- Votación por el próximo sabor (Bowl de frutas, Wrap vegetariano, Smoothie de mango) con porcentajes que se actualizan en vivo.
+- Formulario para enviar ideas de nuevos productos.
+- Sección del equipo de la cafetería.
 
-
+### ⚙️ Características generales
+- **Diseño responsivo:** menú inferior tipo app en celular y barra de navegación superior en pantallas grandes.
+- Navegación por URL (`#menu`, `#checkout`, etc.) compatible con los botones atrás y adelante del navegador.
+- Notificaciones tipo *toast* para dar retroalimentación al usuario.
+- Accesibilidad: etiquetas ARIA, `aria-live` y botones con tamaño táctil adecuado.
+- Carga optimizada de imágenes (`loading="lazy"`, `decoding="async"`).
 
 ---
 
 ##  Instrucciones para ejecutar el proyecto localmente
 
-### Requisitos previos
+El proyecto **no requiere instalar dependencias** ni usar Node.js.
 
-- Un navegador web moderno (Chrome, Edge, Firefox o Safari).
-- (Opcional) [Visual Studio Code](https://code.visualstudio.com/) con la extensión **Live Server**.
-- (Opcional) [Git](https://git-scm.com/) para clonar el repositorio.
-
-### Opción 1: Abrir directamente
-
-1. Descarga el proyecto como `.zip` y descomprímelo, o clónalo con Git:
+### Opción 1: abrir directamente
+1. Clona el repositorio:
    ```bash
-   git clone https://github.com/TU-USUARIO/cafeteria-ufpso.git
+   git clone https://github.com/lordshadow-code/EXAMEN-FINAL-MANTENIMIENTO.git
    ```
 2. Entra a la carpeta del proyecto:
    ```bash
-   cd cafeteria-ufpso
+   cd EXAMEN-FINAL-MANTENIMIENTO
    ```
-3. Haz doble clic en `index.html` para abrirlo en tu navegador.
+3. Abre el archivo `index.html` en tu navegador (doble clic).
 
-### Opción 2: Con Live Server (recomendada)
+### Opción 2: con un servidor local 
+- **Con VS Code:** instala la extensión *Live Server*, haz clic derecho sobre `index.html` y elige **Open with Live Server**.
+- **Con Python:**
+  ```bash
+  python -m http.server 8000
+  ```
+  Luego visita `http://localhost:8000`.
 
-1. Abre la carpeta del proyecto en **VS Code**.
-2. Instala la extensión **Live Server** (Ritwick Dey).
-3. Haz clic derecho sobre `index.html` y elige **Open with Live Server**.
-4. El sitio se abrirá en `http://127.0.0.1:5500`.
+---
 
-### Ver la versión móvil
-
-1. Con el sitio abierto, presiona `F12` para abrir las herramientas de desarrollo.
-2. Activa el **modo dispositivo** (`Ctrl + Shift + M`).
-3. Selecciona **iPhone 13 / 14** (390 × 844 px).
-
-### Estructura del proyecto
+## Estructura actualizada del proyecto
 
 ```
-cafeteria-ufpso/
-├── index.html
-├── css/
-│   └── styles.css
-├── js/
-│   └── script.js
-├── assets/
-│   ├── fonts/
-│   │   └── .gitkeep
-│   └── img/
-│       ├── escudo-ufpso.png
-│       ├── photo_breakfast.jpg
-│       ├── photo_coffee.jpg
-│       ├── photo_sandwich.jpg
-│       ├── photo_soda.jpg
-│       └── photo_team.jpg
+EXAMEN-FINAL-MANTENIMIENTO/
 ├── .github/
 │   └── workflows/
-│       └── pages.yml
+│       └── pages.yml        # Despliegue automático en GitHub Pages
 ├── .vscode/
-│   └── launch.json
-├── .gitignore
-└── README.md
+│   └── launch.json          # Configuración de ejecución en VS Code
+├── assets/
+│   ├── fonts/               # Tipografías del proyecto
+│   └── img/                 # Imágenes (escudo, productos y equipo)
+├── css/
+│   └── styles.css           # Estilos y diseño responsivo
+├── js/
+│   └── script.js            # Lógica: navegación, carrito, filtros y votos
+├── .gitignore               # Archivos excluidos del control de versiones
+├── index.html               # Página principal
+└── README.md                # Documentación del proyecto
 ```
+---
 
-Las imágenes del sitio están en `assets/img/`. `assets/fonts/` queda reservado para fuentes locales; actualmente no se usan archivos de fuentes adicionales.
+
+
+## 📚 Informe técnico y documentación complementaria
+
+La argumentación del proyecto, el planteamiento del problema, las propuestas de mantenimiento y las pruebas y validación están documentados en el informe técnico en PDF. Este contiene:
+
+- Análisis del problema y justificación de la solución.
+- Diseño de la arquitectura visual y funcional (Figma).
+- Propuestas de mantenimiento del sitio.
+- Pruebas y validación realizadas.
 
 ---
 
-## 🔗 Enlaces
-
-- 🎨 **Diseño en Figma:** [Ver prototipo](https://www.figma.com/design/HFX8KQXDlPTrnwSqyzKge0/YEILYTH-TATIANA-GUERRERO-TRIGOS-s-team-library?node-id=3331-2&t=D3Osqa56fY6dIOpZ-1)
-- 🌐 **Sitio publicado:** https://lordshadow-code.github.io/EXAMEN-FINAL-MANTENIMIENTO/
-
-## Publicación en GitHub Pages
-
-El workflow [pages.yml](.github/workflows/pages.yml) publica el sitio automáticamente cada vez que se envían cambios a `main`. También se puede iniciar manualmente desde **Actions → Deploy static site to GitHub Pages → Run workflow**.
-
-Para que la publicación funcione, verifica en **Settings → Pages** que la fuente de publicación sea **GitHub Actions**. En **Actions**, espera a que el workflow termine con estado **Success**; después, los cambios estarán disponibles en el enlace del sitio publicado.
-
----
-
-## 📄 Licencia
-
-Proyecto académico desarrollado para la Universidad Francisco de Paula Santander Ocaña (UFPSO).
+**Universidad Francisco de Paula Santander Ocaña · 2026**
