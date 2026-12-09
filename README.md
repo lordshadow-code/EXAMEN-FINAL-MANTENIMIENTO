@@ -1,11 +1,28 @@
 # EXAMEN-FINAL-MANTENIMIENTO
-# ☕ Cafetería UFPSO
+#  Cafetería UFPSO
+
+##   INTEGRANTES Y ROLES
+
+\\YEILYTH TATIANA GUERRERO TRIGOS\\ "0192845" *ROL*/ lider, analisis, diseño tecnico de la estructura visual y funcional junto con la arquitectura en figma, pdfs con argumentacion del proyecto, readme, organizacion, planteamiento de ideas, propuestas de mantenimiento pruebas y validacion 
+
+\\ KAROL NATALIA OSPINO PACHECO\\ "0192700" 
+*ROL*/ analista y planificador, aportador de ideas y planteamineto del problema, diseño de la solucion visual y su estructura en figma, documentador de la estructura estetica, organizacion y estructura de pdfs con la argumentacion actualizada, ajustes del readme e informes detallados.
+
+\\JUAN PABLO OJEDA BECERRA\\ "0192845" 
+*ROL*/ desarrollador, codigo html, estructura css, creador del repositorio y su despliegue, fusionador y adaptador de ideas y requisitos de navegacion html5 y css3, implementacion de tecnologias, y adaptabilidad para dispositivos wireframes 
+
+\\JONATHAN MAX PAEZ\\ "0192848"  
+*ROL*/ implementador, ajustes de codigo correccion de errores, mejorar css, mejorar estructura organizacional del proyecto en carpetas, implementando requisitos javaScript con funciomalidades optimizacion, organizacion y estructuracion activa de recursos.
+
 
 Sitio web responsivo, desarrollado con enfoque mobile first, para la cafetería de la **Universidad Francisco de Paula Santander Ocaña (UFPSO)**, Norte de Santander, Colombia.
 
-> **Tu pausa, tu momento.** Pide. Recoge. Sigue.
+## URL DISEÑO TECNICO FIGMA:https:## 
+https://www.figma.com/design/HFX8KQXDlPTrnwSqyzKge0/YEILYTH-TATIANA-GUERRERO-TRIGOS-s-team-library?node-id=3331-2&p=f&t=SL6bjK3sKTY79ASO-0
 
----
+## URL DEL SITIO PUBLICADO:
+https://lordshadow-code.github.io/EXAMEN-FINAL-MANTENIMIENTO/
+
 
 ## 📌 Descripción del proyecto
 
