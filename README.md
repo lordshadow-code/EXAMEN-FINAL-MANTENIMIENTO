@@ -1,7 +1,7 @@
 # EXAMEN-FINAL-MANTENIMIENTO
 # ☕ Cafetería UFPSO
 
-Landing page móvil (diseñada para iPhone 13 y 14) de la cafetería de la **Universidad Francisco de Paula Santander Ocaña (UFPSO)**, Norte de Santander, Colombia.
+Sitio web responsivo, desarrollado con enfoque mobile first, para la cafetería de la **Universidad Francisco de Paula Santander Ocaña (UFPSO)**, Norte de Santander, Colombia.
 
 > **Tu pausa, tu momento.** Pide. Recoge. Sigue.
 
@@ -92,7 +92,7 @@ Ofrecer a la comunidad estudiantil de la UFPSO una interfaz móvil **innovadora,
 
 ##  Funcionalidades
 
-Pantallas del diseño (barra de navegación inferior: **Inicio, Menú, Desayunos y Comunidad**):
+Secciones de la página (navegación principal: **Inicio, Menú, Desayunos, Comunidad y Mi pedido**):
 
 ###  Inicio
 - Mensaje de bienvenida "Tu pausa, tu momento" con indicador **"Menú al día"**.
@@ -182,6 +182,12 @@ cafeteria-ufpso/
 
 - 🎨 **Diseño en Figma:** [Ver prototipo](https://www.figma.com/design/HFX8KQXDlPTrnwSqyzKge0/YEILYTH-TATIANA-GUERRERO-TRIGOS-s-team-library?node-id=3331-2&t=D3Osqa56fY6dIOpZ-1)
 - 🌐 **Sitio publicado:** https://lordshadow-code.github.io/EXAMEN-FINAL-MANTENIMIENTO/
+
+## Publicación en GitHub Pages
+
+El workflow [pages.yml](.github/workflows/pages.yml) publica el sitio automáticamente cada vez que se envían cambios a `main`. También se puede iniciar manualmente desde **Actions → Deploy static site to GitHub Pages → Run workflow**.
+
+Para que la publicación funcione, verifica en **Settings → Pages** que la fuente de publicación sea **GitHub Actions**. En **Actions**, espera a que el workflow termine con estado **Success**; después, los cambios estarán disponibles en el enlace del sitio publicado.
 
 ---
 
