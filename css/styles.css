@@ -947,6 +947,47 @@ html[data-theme="dark"] .choice button.selected {
     color: #21191a;
 }
 
+html[data-theme="dark"] .feature,
+html[data-theme="dark"] .dark-promo,
+html[data-theme="dark"] .wide.dark,
+html[data-theme="dark"] .toast {
+    background: #4f2025;
+    color: #fff4f2;
+}
+
+html[data-theme="dark"] .feature .tag,
+html[data-theme="dark"] .small-btn {
+    color: #4a1018;
+}
+
+html[data-theme="dark"] .feature p {
+    color: #f2d9d9;
+}
+
+html[data-theme="dark"] .dark-promo small,
+html[data-theme="dark"] .dark-promo p {
+    color: #f2d9d9;
+}
+
+html[data-theme="dark"] .community .flavor p {
+    color: var(--muted);
+}
+
+html[data-theme="dark"] .community .vote {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+}
+
+html[data-theme="dark"] .community .vote b {
+    color: var(--red);
+}
+
+html[data-theme="dark"] .community .wide.confirm {
+    background: #4f2025;
+    color: #fff4f2;
+}
+
 button {
     font-family: inherit;
 }
@@ -1084,16 +1125,20 @@ h3 {
 .feature {
     display: grid;
     grid-template-columns: 1.05fr 1fr;
-    min-height: 245px;
+    height: 280px;
 }
 
 .feature>img {
     height: 100%;
-    min-height: 245px;
+    min-height: 0;
 }
 
 .feature-copy {
-    padding: 35px 28px;
+    padding: 50px 28px 30px;
+}
+
+.feature .tag {
+    top: 14px;
 }
 
 .feature h2 {
@@ -1409,6 +1454,7 @@ button:active,.chips button:active {
 
     .feature {
     grid-template-columns: 1fr;
+    height: auto;
     }
 
     .feature>img {
@@ -1417,7 +1463,11 @@ button:active,.chips button:active {
     }
 
     .feature-copy {
-    padding: 23px;
+    padding: 48px 23px 23px;
+    }
+
+    .feature .tag {
+    top: 14px;
     }
 
     .feature h2 {
